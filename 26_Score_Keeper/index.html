@@ -24,7 +24,7 @@
                 <h1 id="scoreBoard"><span id="player1score">0</span> to <span id="player2score">0</span></h1>
                 <h5>Use the buttons below to keep score</h5>
                 <p><span id="hello">Playing To</span> <select class="form-select">
-                        <option>1</option>
+                        <option selected>1</option>
                         <option>2</option>
                         <option>3</option>
                         <option>4</option>
@@ -40,11 +40,12 @@
             </div>
         </div>
         <div>
-            <button class="btn btn-success">+1 Player One</button>
-            <button class="btn btn-primary">+1 Player Two</button>
-            <button class="btn btn-danger">Reset</button>
+            <button class="btn btn-success" id="One">+1 Player One</button>
+            <button class="btn btn-primary" id="Two">+1 Player Two</button>
+            <button class="btn btn-danger" id="Three">Reset</button>
         </div>
     </section>
+    <script src="app.js"></script>
 </body>
 
 </html>
