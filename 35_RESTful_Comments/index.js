@@ -38,5 +38,5 @@ app.get('/comments/new', (req, res) => {
 
 app.post("/comments", (req, res) => {
     data.push({ username: req.body.username, comment: req.body.comment })
-    res.render("allComments", { x: data })
+    res.redirect("/comments")
 })
