@@ -1,0 +1,16 @@
+{
+  "name": "32_language_guesser",
+  "version": "1.0.0",
+  "description": "Important Packages",
+  "license": "ISC",
+  "author": "Krish Dhameliya",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "franc": "^5.0.0",
+    "langs": "^2.0.0"
+  }
+}
