@@ -17,6 +17,9 @@
     <a href="/comments">Back to home
     </a>
     <a href="/comments/update/<%=hello.id%>">Update the comment</a>
+    <form action="/comments/<%= hello.id %>?_method=DELETE" method="post">
+        <button>Delete</button>
+    </form>
 </body>
 
 </html>
