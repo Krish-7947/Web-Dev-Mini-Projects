@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Comment</title>
+</head>
+
+<body>
+    <form method="post" action="/comments/<%=x.id%>?_method=PATCH">
+        <label for="newcomment">Enter new comment : </label>
+        <input type="text" name="newcomment" id="newcomment">
+        <button>Submit</button>
+    </form>
+    <a href="/comments">Back to home</a>
+</body>
+
+</html>

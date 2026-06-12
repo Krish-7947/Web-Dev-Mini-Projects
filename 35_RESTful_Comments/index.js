@@ -2,6 +2,7 @@ const express = require("express")
 const app = express()
 const path = require("path")
 const { v4: uuid } = require("uuid");
+const methodOverride = require("method-override")
 
 const data = [
     {
@@ -30,6 +31,7 @@ app.listen(3000)
 app.set("view engine", "ejs")
 app.set("views", path.join(__dirname, "views"))
 
+app.use(methodOverride('_method'))
 app.use(express.urlencoded({ extended: true }))
 app.use(express.json())
 
@@ -44,6 +46,19 @@ app.get('/comments/new', (req, res) => {
 app.get('/comments/:idcode', (req, res) => {
     const hello = data.find(el => el.id === req.params.idcode)
     res.render("details", { hello })
+})
+
+app.get("/comments/update/:id", (req, res) => {
+    const idcode = req.params.id
+    const commentObj = data.find(c => c.id === idcode)
+    res.render("updateForm", { x: commentObj })
+})
+
+app.patch("/comments/:id", (req, res) => {
+    const idcode = req.params.id
+    const commentObj = data.find(c => c.id === idcode)
+    commentObj.comment = req.body.newcomment
+    res.redirect("/comments")
 })
 
 app.post("/comments", (req, res) => {
