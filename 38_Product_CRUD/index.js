@@ -27,8 +27,21 @@ app.get('/products', async (req, res) => {
     res.render("products/index", { products })
 })
 
+// Form for adding new product
+app.get('/products/new', (req, res) => {
+    res.render('products/newproduct')
+})
+
 // Details of product
 app.get('/products/:id', async (req, res) => {
     const p = await Product.findById(req.params.id)
     res.render('products/detail.ejs', { p })
+})
+
+
+// Adding product in the database
+app.post('/products', async (req, res) => {
+    const P = new Product(req.body)
+    await P.save()
+    res.redirect(`/products/${P._id}`)
 })
