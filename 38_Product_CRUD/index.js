@@ -25,8 +25,15 @@ const Product = require('./models/product')
 
 // All Products
 app.get('/products', async (req, res) => {
-    const products = await Product.find({})
-    res.render("products/index", { products })
+    const c = req.query.c
+    if (c) {
+        const products = await Product.find({ category: c })
+        res.render('products/index', { products, category: c })
+    }
+    else {
+        const products = await Product.find({})
+        res.render("products/index", { products, category: 'All' })
+    }
 })
 
 // Form for adding new product

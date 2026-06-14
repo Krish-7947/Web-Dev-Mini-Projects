@@ -16,7 +16,9 @@
     <ul>
         <li>Price : $<%= p.price %>
         </li>
-        <li>category : <%= p.category %>
+        <li>category : <a href="/products?c=<%=p.category%>">
+                <%= p.category %>
+            </a>
         </li>
     </ul>
     <a href="/products/update/<%=p._id%>">Update the details</a>
