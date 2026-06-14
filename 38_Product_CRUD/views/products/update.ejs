@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update the details</title>
+</head>
+
+<body>
+    <form action="/products/<%= p._id %>?_method=put" method="post">
+        <label for="name">Enter the name of the product : </label>
+        <input type="text" name="name" id="name" value="<%=p.name %>"><br>
+
+        <label for="price">Enter the price of the product</label>
+        <input type="number" step="any" name="price" id="price" value="<%= p.price %>"><br>
+
+        <label for="category">Select the category of the product</label>
+        <select name="category" id="category">
+            <option value="fruit" <%=p.category==='fruit' ? 'selected' : '' %>>Fruit</option>
+            <option value="vegetable" <%=p.category==='vegetable' ? 'selected' : '' %>>Vegetable</option>
+            <option value="dairy" <%=p.category==='dairy' ? 'selected' : '' %>>Dairy</option>
+        </select>
+
+        <button>Submit</button>
+    </form>
+    <a href="/products/<%= p.id %>">Cancel</a>
+</body>
+
+</html>
