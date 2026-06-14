@@ -21,6 +21,9 @@
     </ul>
     <a href="/products/update/<%=p._id%>">Update the details</a>
     <a href="/products">Back to home</a>
+    <form action="/products/<%= p._id %>?_method=delete" method="post">
+        <button>Press to delete the product</button>
+    </form>
 </body>
 
 </html>

@@ -57,3 +57,8 @@ app.put('/products/:id', async (req, res) => {
     const updatedp = await Product.findOneAndUpdate({ _id: req.params.id }, req.body, { runValidators: true, new: true })
     res.redirect(`/products/${updatedp._id}`)
 })
+
+app.delete('/products/:id', async (req, res) => {
+    await Product.findOneAndDelete({ _id: req.params.id })
+    res.redirect('/products')
+})
