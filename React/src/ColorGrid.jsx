@@ -88,34 +88,9 @@ export default function ColorGrid() {
 		display: "flex",
 		flexWrap: "wrap",
 	};
-
-	return (
-		<div style={styles}>
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-			<ColorBox Colors={Colors} />
-		</div>
-	);
+	const boxes = [];
+	for (let i = 0; i < 25; i++) {
+		boxes.push(<ColorBox Colors={Colors} />);
+	}
+	return <div style={styles}>{boxes}</div>;
 }
