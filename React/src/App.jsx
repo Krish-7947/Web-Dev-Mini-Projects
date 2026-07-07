@@ -1,11 +1,11 @@
-import { useState } from "react";
 import "./App.css";
 import ColorGrid from "./ColorGrid";
+import Scorekeeper from "./Scorekeeper";
 
 function App() {
-	const [count, setCount] = useState(0);
-
-	return <ColorGrid />;
+	// return <ColorGrid />;
+	return <Scorekeeper playernum={10} target={6} />;
+	// <Scorekeeper />;
 }
 
 export default App;
